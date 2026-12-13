@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Subtle accessible focus rings */
+  :focus-visible {
+    outline: 2px solid #22D3EE;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle cyber command center grid backdrop */
+.cyber-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(30, 42, 68, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 42, 68, 0.28) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+html:not(.dark) .cyber-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* SOC Card surface contract: 16px radius, 1px border, subtle inner glow on hover */
+.soc-card {
+  border-radius: 16px;
+  border: 1px solid #E2E8F0;
+  background-color: #FFFFFF;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .soc-card {
+  border-color: #1E2A44;
+  background-color: #0F1626;
+}
+
+.soc-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12), inset 0 1px 0 0 rgba(34, 211, 238, 0.14);
+}
+
+.dark .soc-card-interactive:hover {
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.65), inset 0 1px 0 0 rgba(34, 211, 238, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soc-card-interactive:hover {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

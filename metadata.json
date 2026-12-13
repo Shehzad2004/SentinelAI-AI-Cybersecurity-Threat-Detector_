@@ -1,0 +1,6 @@
+{
+  "name": "SentinelAI — AI Cybersecurity Threat Detector",
+  "description": "AI-powered network intrusion detection system trained on the UNSW-NB15 dataset for real-time flow analysis, threat classification, and SOC alert triage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
